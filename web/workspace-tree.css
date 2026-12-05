@@ -1,0 +1,47 @@
+/* Folder-first sidebar shared by Pi and Claude. One scroll area; project
+   selection is not a filter, and folder headings never submit work. */
+[data-theme] .chat-shell .sidebar .workspace-tree-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 7px 5px 10px;min-height:34px;flex-shrink:0;color:var(--a-muted);font-size:12px;font-weight:500}
+[data-theme] .chat-shell .sidebar .workspace-add-button{display:flex;align-items:center;justify-content:center;width:30px;height:30px;padding:6px;border:0;border-radius:7px;background:transparent;color:var(--nav-secondary);box-shadow:none}
+[data-theme] .chat-shell .sidebar .workspace-add-button:hover{background:var(--nav-hover);color:var(--a-ink)}
+[data-theme] .chat-shell .sidebar .workspace-session-tree{padding:0 1px 10px 0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;touch-action:pan-y pinch-zoom}
+[data-theme] .chat-shell .sidebar .workspace-group{margin:0 0 9px;min-width:0;max-width:100%}
+[data-theme] .chat-shell .sidebar .workspace-group-header{display:flex;align-items:center;gap:0;min-width:0;min-height:36px;border-radius:8px}
+[data-theme] .chat-shell .sidebar .workspace-group-header:hover{background:var(--nav-hover)}
+[data-theme] .chat-shell .sidebar .workspace-group-toggle{display:flex;align-items:center;gap:7px;flex:1 1 0;min-width:0;min-height:36px;padding:5px 2px 5px 1px;text-align:left;background:transparent;border:0;border-radius:8px;box-shadow:none;color:var(--a-ink);font:inherit;font-size:13px;font-weight:520;line-height:21px}
+[data-theme] .chat-shell .sidebar .workspace-group-toggle>svg{flex-shrink:0;color:var(--nav-secondary);stroke-width:1.7}
+[data-theme] .chat-shell .sidebar .workspace-group-toggle .workspace-chevron{width:11px;transition:transform .12s;color:var(--a-faint)}
+[data-theme] .chat-shell .sidebar .workspace-group-toggle[aria-expanded=false] .workspace-chevron{transform:rotate(-90deg)}
+[data-theme] .chat-shell .sidebar .workspace-group-toggle[aria-disabled=true]{cursor:default}
+[data-theme] .chat-shell .sidebar .workspace-group-name{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-theme] .chat-shell .sidebar .workspace-group-count{font-size:10px;color:var(--a-muted);font-weight:400;font-variant-numeric:tabular-nums;min-width:12px;text-align:right}
+[data-theme] .chat-shell .sidebar .workspace-group-activity{display:flex;align-items:center;flex-shrink:0}
+[data-theme] .chat-shell .sidebar .workspace-group-activity.attention .session-state-dot{background:var(--a-amber)}
+[data-theme] .chat-shell .sidebar .workspace-new-session{display:flex;align-items:center;justify-content:center;width:29px;height:34px;flex:0 0 29px;margin:0 0 0 2px;padding:6px;color:var(--nav-secondary);background:transparent;border:0;border-radius:7px;box-shadow:none}
+[data-theme] .chat-shell .sidebar .workspace-new-session:hover{background:var(--nav-active);color:var(--a-ink)}
+[data-theme] .chat-shell .sidebar .workspace-group-sessions{padding-left:22px;min-width:0}
+[data-theme] .chat-shell .sidebar .workspace-group-sessions[hidden]{display:none!important}
+[data-theme] .chat-shell .sidebar .workspace-group-sessions .session-row{margin-bottom:1px;border-radius:8px}
+[data-theme] .chat-shell .sidebar .workspace-group-sessions .session{padding:6px 3px 6px 11px;min-height:34px;border-radius:8px;min-width:0}
+[data-theme] .chat-shell .sidebar .workspace-group-sessions .session-title{display:block;-webkit-line-clamp:unset;white-space:nowrap;text-overflow:ellipsis;font-weight:400;font-size:13px;line-height:21px}
+[data-theme] .chat-shell .sidebar .workspace-group-sessions .is-active .session-title{font-weight:560}
+[data-theme] .chat-shell .sidebar .workspace-group-sessions .session-menu-trigger{height:32px;width:28px;flex-basis:28px;margin-right:1px}
+[data-theme] .chat-shell .sidebar .workspace-group-sessions .session-meta{margin-top:0;line-height:15px}
+[data-theme] .chat-shell .sidebar .workspace-empty{font-size:11px;line-height:1.6;color:var(--a-muted);padding:3px 10px 6px;margin:0}
+[data-theme] .chat-shell .sidebar .workspace-group-toggle:focus-visible,[data-theme] .chat-shell .sidebar .workspace-new-session:focus-visible,[data-theme] .chat-shell .sidebar .workspace-add-button:focus-visible{outline:2px solid var(--a-accent);outline-offset:-2px}
+[data-theme] .chat-shell .cc-title .workspace-context{font-size:11px;color:var(--a-muted);line-height:16px;display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+@media(hover:hover) and (pointer:fine){[data-theme] .chat-shell .sidebar .workspace-group-header:not(:hover):not(:focus-within) .workspace-new-session{opacity:.48}}
+@media(max-width:700px){[data-theme] .chat-shell .sidebar .workspace-group-toggle{min-height:40px;font-size:14px}[data-theme] .chat-shell .sidebar .workspace-new-session{height:40px;width:34px;flex-basis:34px}[data-theme] .chat-shell .sidebar .workspace-group-sessions .session{min-height:40px}[data-theme] .chat-shell .sidebar .workspace-group-sessions .session-title{font-size:14px}[data-theme] .chat-shell .sidebar .workspace-group-sessions .session-menu-trigger{height:40px;width:34px;flex-basis:34px}}
+@media(prefers-reduced-motion:reduce){[data-theme] .chat-shell .sidebar .workspace-chevron{transition:none}}
+
+/* Shared folder management; folder label/toggle, create, and menu are separate targets. */
+[data-theme] .sidebar .workspace-menu-trigger{display:flex;align-items:center;justify-content:center;flex:0 0 28px;width:28px;height:34px;min-width:0;padding:0;border:0;border-radius:7px;background:transparent;color:var(--nav-secondary)}
+[data-theme] .sidebar .workspace-menu-trigger:hover,[data-theme] .sidebar .workspace-menu-trigger[aria-expanded=true]{background:var(--nav-hover);color:var(--a-ink)}
+.workspace-action-dialog .workspace-path{font-size:12px;overflow-wrap:anywhere;color:var(--a-muted);line-height:1.6}
+.workspace-engine-counts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.workspace-engine-counts p{margin:0}.workspace-engine-counts strong,.workspace-engine-counts span{display:block;font-size:13px;line-height:1.7}.workspace-engine-counts span{font-size:12px;color:var(--a-muted)}
+.workspace-action-dialog .workspace-cascade-confirm{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.7;margin:16px 0;cursor:pointer}
+.workspace-action-dialog .workspace-cascade-confirm input{flex:0 0 18px;width:18px;min-width:18px;height:18px;margin:3px 0 0;padding:0;accent-color:var(--a-accent)}
+.workspace-action-dialog .workspace-cascade-confirm span{min-width:0;overflow-wrap:anywhere}
+@media(max-width:700px){[data-theme] .sidebar .workspace-menu-trigger{height:40px}.workspace-action-dialog .modal-actions{flex-wrap:wrap}}
+
+[data-theme] .sidebar .workspace-menu-trigger:focus-visible{outline:2px solid var(--a-accent);outline-offset:-2px}

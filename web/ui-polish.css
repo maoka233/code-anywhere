@@ -1,0 +1,1844 @@
+/* Self-hosted variable Latin/monospace fonts + spacious ChatGPT-grade web canvas,
+   high-clarity ink, borderless quiet sidebar, sleek pill composer, and Windows polish.
+   Zero external font/network requests; mobile touch targets & scale preserved. */
+
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('./fonts/inter-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('./fonts/inter-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url('./fonts/jetbrains-mono-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url('./fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root {
+  --font-sans: "Inter Variable", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", "Source Han Sans SC", "Noto Sans CJK SC", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Code", Menlo, Consolas, monospace;
+  font-family: var(--font-sans);
+  font-synthesis: style;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[data-theme] body,
+[data-theme] .cc-app,
+[data-theme] .chat-shell,
+[data-theme] .code-toolbar {
+  font-family: var(--font-sans);
+  letter-spacing: 0;
+}
+
+code,
+pre,
+kbd,
+samp,
+.agy-function-body pre,
+.pair-card input {
+  font-family: var(--font-mono);
+  font-feature-settings: "zero" 0, "calt" 1;
+}
+
+/* Soft, airy Antigravity-grade neutral palette:
+   whisper-light #f9f9f9 sidebar, pure #ffffff sheet, soft #1e2329 charcoal ink (no harsh #000 glare) */
+:is(:root[data-theme=jade], [data-palette=jade]) {
+  --a-bg: #f9f9f9;
+  --a-paper: #ffffff;
+  --a-panel: #ffffff;
+  --a-control: #f3f5f7;
+  --a-ink: #1e2329;
+  --a-muted: #5e6570;
+  --a-faint: #878e99;
+  --a-line: #eceef2;
+  --a-border: #d8dde5;
+  --a-accent: #147258;
+  --a-top: #18795e;
+  --a-bottom: #12634c;
+  --a-soft: #ebf3ef;
+  --a-user: #f3f5f8;
+  --composer-fill: #fcfcfd;
+  --code-fill: #f6f8fa;
+  --inline-code-fill: #eff3f8;
+}
+
+[data-theme] {
+  --prose-ink: color-mix(in srgb, var(--a-ink) 92%, var(--a-paper));
+  --ui-surface: var(--a-panel);
+  --ui-bg: var(--a-control);
+  --ui-border: var(--a-line);
+  --ui-text: var(--a-ink);
+  --surface-muted: var(--a-control);
+  --border: var(--a-line);
+  --bg: var(--a-bg);
+  --text: var(--a-ink);
+  --composer-fill: color-mix(in srgb, var(--a-panel) 95%, var(--a-control));
+  --code-fill: color-mix(in srgb, var(--a-control) 65%, var(--a-paper));
+  --inline-code-fill: color-mix(in srgb, var(--a-accent) 7%, var(--a-control));
+  --inline-code-ink: color-mix(in srgb, var(--a-ink) 88%, var(--a-accent));
+  --link-fill: color-mix(in srgb, var(--a-accent) 8%, var(--a-paper));
+  --link-ink: var(--a-accent);
+  --composer-border: color-mix(in srgb, var(--a-ink) 10%, var(--a-paper));
+  --composer-halo: color-mix(in srgb, var(--a-ink) 2.8%, var(--a-paper));
+  --composer-shadow: 0 0 0 5px var(--composer-halo), 0 6px 22px color-mix(in srgb, var(--a-ink) 3.5%, transparent);
+  --composer-shadow-focus: 0 0 0 5px color-mix(in srgb, var(--a-ink) 4.2%, var(--a-paper)), 0 8px 26px color-mix(in srgb, var(--a-ink) 5.5%, transparent);
+}
+
+:is(:root[data-theme=jade], [data-palette=jade]) {
+  --prose-ink: #242931;
+  --composer-fill: #fcfcfd;
+  --code-fill: #f6f8fa;
+  --inline-code-fill: #eff3f8;
+  --inline-code-ink: #2c3e55;
+  --link-fill: #eef3fb;
+  --link-ink: #2457a7;
+}
+
+:root[data-theme=graphite] {
+  --prose-ink: var(--a-ink);
+  --composer-fill: color-mix(in srgb, var(--a-panel) 88%, var(--a-paper));
+  --inline-code-fill: color-mix(in srgb, var(--a-ink) 11%, var(--a-paper));
+  --inline-code-ink: var(--a-ink);
+  --link-fill: color-mix(in srgb, var(--a-accent) 14%, var(--a-paper));
+  --link-ink: var(--a-accent);
+  --composer-border: color-mix(in srgb, var(--a-ink) 14%, var(--a-paper));
+  --composer-halo: color-mix(in srgb, var(--a-ink) 4.5%, var(--a-paper));
+}
+
+/* ==========================================================================
+   1. Airy Antigravity-Grade Editorial Markdown (Zero Underlines, Zero Rules)
+   ========================================================================== */
+
+[data-theme] .assistant-message,
+[data-theme] .cc-message,
+[data-theme] .cc-assistant .markdown {
+  color: var(--prose-ink);
+  font-weight: 400;
+}
+
+[data-theme] .markdown {
+  color: var(--prose-ink);
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+[data-theme] .markdown p {
+  margin: 0 0 16px;
+  color: var(--prose-ink);
+  line-break: strict;
+  overflow-wrap: break-word;
+}
+
+[data-theme] .markdown p:last-child {
+  margin-bottom: 0;
+}
+
+[data-theme] .markdown :is(strong, b) {
+  color: var(--a-ink);
+  font-weight: 580;
+}
+
+html[data-os="windows"][data-theme] .markdown :is(strong, b) {
+  font-weight: 600;
+}
+
+/* Headings hug the section they introduce with generous top breathing room */
+[data-theme] .markdown :is(h1, h2, h3, h4) {
+  color: var(--a-ink);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+  margin: 26px 0 12px;
+}
+
+[data-theme] .markdown :is(h1, h2, h3, h4):first-child {
+  margin-top: 0;
+}
+
+/* Lists: generous breathing space between items and lines */
+[data-theme] .markdown :is(ul, ol) {
+  padding-left: 22px;
+  margin: 12px 0 18px;
+}
+
+[data-theme] .markdown :is(ul, ol):last-child {
+  margin-bottom: 0;
+}
+
+[data-theme] .markdown li {
+  margin: 10px 0;
+  padding-left: 4px;
+  line-height: 1.82;
+  color: var(--prose-ink);
+  line-break: strict;
+  overflow-wrap: break-word;
+}
+
+[data-theme] .markdown li > p {
+  margin: 0 0 8px;
+}
+
+[data-theme] .markdown li > p:last-child {
+  margin-bottom: 0;
+}
+
+[data-theme] .markdown li > :is(ul, ol) {
+  margin: 8px 0 10px;
+  padding-left: 20px;
+}
+
+[data-theme] .markdown :is(ul ul, ol ul, ul ul ul) {
+  list-style-type: disc;
+}
+
+[data-theme] .markdown ol > li::marker {
+  color: var(--a-ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme] .markdown ul > li::marker {
+  color: color-mix(in srgb, var(--a-ink) 45%, var(--a-paper));
+}
+
+/* Jewel-like cool slate inline code pills (like Antigravity Desktop's LibRaw / .NEF) */
+[data-theme] .markdown :not(pre) > code,
+[data-theme] .cc-message .markdown code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.865em;
+  font-weight: 450;
+  background: var(--inline-code-fill);
+  color: var(--inline-code-ink);
+  padding: 2px 6px;
+  margin: 0 2px;
+  border-radius: 5px;
+  border: 0;
+  box-shadow: none;
+  overflow-wrap: anywhere;
+  vertical-align: 0.02em;
+}
+
+/* Turn AI-generated --- horizontal rules into pure whitespace, never a harsh line */
+[data-theme] .markdown hr {
+  border: 0;
+  height: 0;
+  background: transparent;
+  margin: 22px 0;
+}
+
+/* Underline-free inline file & reference chips (like Antigravity Desktop's file badges) */
+[data-theme] .markdown a {
+  color: var(--link-ink);
+  background: var(--link-fill);
+  font-size: 0.93em;
+  font-weight: 500;
+  text-decoration: none !important;
+  padding: 1.5px 6.5px;
+  margin: 0 1.5px;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+[data-theme] .markdown a:hover {
+  color: var(--link-ink);
+  background: color-mix(in srgb, var(--link-ink) 14%, var(--a-paper));
+  text-decoration: none !important;
+}
+
+[data-theme] .markdown a > code {
+  background: transparent !important;
+  color: inherit !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+[data-theme] .markdown blockquote {
+  margin: 16px 0;
+  padding: 8px 16px;
+  border-left: 2.5px solid var(--a-border);
+  background: transparent;
+  color: var(--a-muted);
+  border-radius: 0;
+}
+
+[data-theme] .code-block {
+  margin: 18px 0 20px;
+  border: 1px solid color-mix(in srgb, var(--a-ink) 5.5%, var(--a-paper));
+  border-radius: 12px;
+  background: var(--code-fill);
+}
+
+[data-theme] .code-toolbar {
+  min-height: 36px;
+  padding: 2px 8px 2px 14px;
+  font-size: 12px;
+  color: var(--a-muted);
+  border-bottom: 0;
+  background: transparent;
+}
+
+[data-theme] .markdown .code-block pre,
+[data-theme] .code-viewer .code-block pre {
+  font-size: 13px;
+  line-height: 1.65;
+  padding: 13px 16px 15px;
+}
+
+/* User prompt bubble: soft borderless rounded pill */
+[data-theme] .user-message,
+[data-theme] .cc-user {
+  color: var(--a-ink);
+  background: var(--a-user);
+  border: 0;
+  border-radius: 20px;
+  box-shadow: none;
+}
+
+[data-theme] .user-message .markdown p,
+[data-theme] .cc-user .markdown p {
+  color: var(--a-ink);
+}
+
+/* Group assistant footer actions together on the left instead of 800px apart */
+[data-theme] .cc-message:not(.cc-user) .cc-message-footer {
+  justify-content: flex-start;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+[data-theme] .cc-message:not(.cc-user) .cc-message-footer .cc-message-actions {
+  margin-left: 0;
+}
+
+[data-theme] .cc-conversation .run-finish,
+[data-theme] .conversation .run-finish {
+  margin: 4px 0 14px;
+  color: var(--a-faint);
+  font-size: 12px;
+}
+
+[data-theme] .run-finish button,
+[data-theme] .cc-mode-notice button {
+  text-decoration: none !important;
+  color: var(--a-muted);
+}
+
+[data-theme] .run-finish button:hover,
+[data-theme] .cc-mode-notice button:hover {
+  color: var(--a-ink);
+  background: var(--a-control);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-theme] .cc-user .cc-message-footer {
+    margin-top: 4px;
+    opacity: 0.58;
+    transition: opacity 0.14s ease;
+  }
+
+  [data-theme] .cc-user:is(:hover, :focus-within) .cc-message-footer {
+    opacity: 1;
+  }
+}
+
+/* Borderless inline tool disclosure ("Worked for 5m >" feel — ZERO full-width grey box!) */
+[data-theme] .cc-tools,
+[data-theme] .tool-activity {
+  margin: 2px 0 12px;
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  color: var(--a-faint);
+  font-size: 13px;
+  overflow: visible;
+}
+
+[data-theme] :is(.cc-tools, .tool-activity) > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  max-width: 100%;
+  min-height: 26px !important;
+  padding: 3px 8px !important;
+  margin-left: -8px;
+  border-radius: 6px;
+  color: var(--a-faint);
+  font-size: 13px;
+  line-height: 1.45;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+[data-theme] :is(.cc-tools, .tool-activity) > summary:hover {
+  background: color-mix(in srgb, var(--a-ink) 4.5%, var(--a-paper));
+  color: var(--a-muted);
+}
+
+[data-theme] :is(.cc-tools, .tool-activity):not(.is-working) > summary > svg:first-child {
+  display: none;
+}
+
+[data-theme] :is(.cc-tools, .tool-activity) .tool-activity-heading {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+[data-theme] :is(.cc-tools, .tool-activity) .tool-activity-heading > span:first-child {
+  font-weight: 450;
+  color: var(--a-faint);
+  white-space: nowrap;
+}
+
+[data-theme] :is(.cc-tools, .tool-activity) .tool-activity-summary {
+  font-size: 13px;
+  color: var(--a-faint);
+  max-width: min(360px, 48vw);
+}
+
+[data-theme] :is(.cc-tools, .tool-activity) .tool-activity-summary::before {
+  content: "· ";
+}
+
+[data-theme] .cc-tools > summary small,
+[data-theme] .tool-activity > summary > .activity-summary-meta {
+  margin-left: 0 !important;
+  font-size: 12.5px;
+  color: var(--a-faint);
+}
+
+[data-theme] .cc-tools > summary small::before,
+[data-theme] .tool-activity > summary > .activity-summary-meta::before {
+  content: "· ";
+}
+
+[data-theme] .tool-activity > summary > .disclosure-chevron,
+[data-theme] .cc-tools > summary > .tool-disclosure {
+  margin-left: 1px;
+  opacity: 0.72;
+}
+
+[data-theme] .cc-tools > div,
+[data-theme] .tool-activity-content {
+  margin: 6px 0 14px 2px;
+  padding: 2px 0 2px 14px;
+  border-top: 0 !important;
+  border-left: 2px solid var(--a-line);
+  background: transparent;
+}
+
+[data-theme] .cc-tool,
+[data-theme] .activity-tool {
+  border: 0 !important;
+  background: transparent !important;
+  margin: 2px 0;
+  padding: 2px 0;
+}
+
+[data-theme] .cc-activity-note {
+  border-top: 0 !important;
+}
+
+[data-theme] .cc-history-action,
+[data-theme] .cc-message-actions button {
+  color: var(--a-faint);
+  border-radius: 7px;
+  font-size: 12px;
+  padding: 5px 7px;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+[data-theme] .cc-history-action:hover:not(:disabled),
+[data-theme] .cc-message-actions button:hover:not(:disabled) {
+  background: var(--a-control);
+  color: var(--a-ink);
+}
+
+/* ==========================================================================
+   2. Soft Double-Ring Halo Composer & Quiet Selector Strip
+   ========================================================================== */
+
+[data-theme] .chat-shell :is(.composer, .cc-composer) {
+  background: var(--composer-fill);
+  border: 1px solid var(--composer-border);
+  border-radius: 20px;
+  box-shadow: var(--composer-shadow);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+[data-theme] .chat-shell :is(.composer, .cc-composer):focus-within {
+  border-color: color-mix(in srgb, var(--a-ink) 20%, var(--a-paper));
+  background: var(--composer-fill);
+  box-shadow: var(--composer-shadow-focus);
+}
+
+[data-theme] .chat-shell :is(.composer, .cc-composer) > textarea::placeholder {
+  color: var(--a-faint);
+}
+
+[data-theme] .send-button,
+[data-theme] .cc-send {
+  background: var(--a-ink);
+  color: var(--a-paper);
+  box-shadow: none;
+  transition: opacity 0.13s ease, background-color 0.13s ease;
+}
+
+[data-theme] .send-button:not(:disabled):hover,
+[data-theme] .cc-send:not(:disabled):hover {
+  background: color-mix(in srgb, var(--a-ink) 82%, var(--a-paper));
+  color: var(--a-paper);
+}
+
+[data-theme] .send-button:disabled,
+[data-theme] .cc-send:disabled {
+  background: color-mix(in srgb, var(--a-ink) 9%, var(--composer-fill));
+  color: color-mix(in srgb, var(--a-ink) 35%, var(--composer-fill));
+  box-shadow: none;
+  opacity: 1;
+}
+
+[data-theme] .chat-shell .composer-selectors > .inline-selector {
+  justify-content: flex-start;
+  gap: 4px;
+  color: var(--a-muted);
+  font-weight: 450;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+[data-theme] .chat-shell .composer-selectors .inline-selector-value {
+  flex: 0 1 auto;
+  max-width: calc(100% - 16px);
+}
+
+[data-theme] .chat-shell .composer-selectors > .inline-selector > svg {
+  opacity: 0.7;
+}
+
+@media (hover: hover) {
+  [data-theme] .chat-shell .composer-selectors > .inline-selector:not([data-disabled]):hover {
+    background: color-mix(in srgb, var(--a-ink) 5%, transparent);
+    color: var(--a-ink);
+  }
+}
+
+/* ==========================================================================
+   3. Borderless Calm Sidebar (Zero Divider Lines, Airy Project Groups)
+   ========================================================================== */
+
+[data-theme] .chat-shell > .app-sidebar {
+  padding: 14px 12px 10px;
+  border-right: 1px solid color-mix(in srgb, var(--a-ink) 4.5%, var(--a-paper));
+}
+
+[data-theme] .chat-shell .sidebar .wordmark {
+  height: 34px;
+  margin-bottom: 8px;
+  padding: 0 8px;
+  font-size: 16px;
+}
+
+[data-theme] .chat-shell .sidebar .wordmark .brand-mark {
+  width: 24px;
+  height: 24px;
+}
+
+[data-theme] .sidebar-engines {
+  padding: 2px;
+  margin: 0 2px 8px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--a-ink) 3.5%, var(--a-bg));
+}
+
+[data-theme] .sidebar-engines a {
+  min-height: 28px;
+  padding: 3px 4px;
+  border-radius: 7px;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 450;
+}
+
+[data-theme] .sidebar-engines a[aria-current=page] {
+  background: var(--a-panel);
+  color: var(--a-ink);
+  font-weight: 560;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--a-ink) 5%, transparent);
+}
+
+/* Soft elevated white "+ 新对话" pill card (matching Antigravity's "+ New Conversation") */
+[data-theme] .chat-shell .sidebar .new-chat {
+  height: 36px;
+  min-height: 36px;
+  padding: 6px 11px;
+  margin: 0 2px 6px;
+  border: 1px solid color-mix(in srgb, var(--a-ink) 6%, var(--a-bg));
+  border-radius: 10px;
+  background: var(--a-panel);
+  color: var(--a-ink);
+  font-size: 13px;
+  font-weight: 480;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--a-ink) 2.5%, transparent);
+}
+
+[data-theme] .chat-shell .sidebar .new-chat:not(:disabled):hover {
+  background: var(--a-panel);
+  border-color: color-mix(in srgb, var(--a-ink) 12%, var(--a-bg));
+}
+
+/* Ghost search & filter tabs — no stacked grey horizontal bars */
+[data-theme] .sidebar .search {
+  height: 32px;
+  margin: 0 2px 4px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+}
+
+[data-theme] .sidebar .search:hover {
+  background: color-mix(in srgb, var(--a-ink) 3.5%, var(--a-bg));
+}
+
+[data-theme] .sidebar .search:focus-within {
+  background: var(--a-panel);
+  box-shadow: inset 0 0 0 1px var(--a-border);
+}
+
+[data-theme] .sidebar .search input {
+  font-size: 12.5px;
+}
+
+[data-theme] .sidebar .history-tabs {
+  height: 28px;
+  min-height: 28px;
+  padding: 0 2px;
+  margin: 0 0 8px;
+  gap: 4px;
+  background: transparent;
+}
+
+[data-theme] .sidebar .history-tabs button {
+  min-height: 26px;
+  padding: 2px 8px;
+  font-size: 12px;
+  border-radius: 6px;
+}
+
+[data-theme] .sidebar .history-tabs button[aria-selected=true] {
+  background: color-mix(in srgb, var(--a-ink) 5.5%, var(--a-bg));
+  font-weight: 540;
+}
+
+[data-theme] .chat-shell .sidebar .workspace-tree-heading {
+  min-height: 28px;
+  padding: 4px 6px 4px 8px;
+  margin-bottom: 2px;
+  font-size: 11.5px;
+  color: var(--a-faint);
+}
+
+[data-theme] .chat-shell .sidebar .workspace-group {
+  margin: 0 0 11px;
+}
+
+[data-theme] .chat-shell .sidebar .workspace-group-header {
+  min-height: 32px;
+  border-radius: 8px;
+}
+
+[data-theme] .chat-shell .sidebar .workspace-group-toggle {
+  min-height: 32px;
+  padding: 4px 2px 4px 6px;
+  font-size: 13px;
+  font-weight: 490;
+  color: var(--a-muted);
+  gap: 6px;
+}
+
+[data-theme] .chat-shell .sidebar .workspace-group-toggle > svg:not(.workspace-chevron) {
+  width: 15px;
+  height: 15px;
+  opacity: 0.72;
+}
+
+@media (min-width: 701px) and (hover: hover) and (pointer: fine) {
+  [data-theme] .chat-shell .sidebar .workspace-group-header:not(:hover):not(:focus-within) :is(.workspace-new-session, .workspace-group-count),
+  [data-theme] .chat-shell .sidebar .workspace-group-header:not(:hover):not(:focus-within) .workspace-menu-trigger:not([aria-expanded=true]) {
+    opacity: 0;
+  }
+}
+
+[data-theme] .chat-shell .sidebar .workspace-group-sessions {
+  padding-left: 12px;
+}
+
+[data-theme] .chat-shell .sidebar .workspace-group-sessions .session-row {
+  margin-bottom: 2px;
+}
+
+[data-theme] .chat-shell .sidebar .workspace-group-sessions .session {
+  padding: 6px 5px 6px 10px;
+  min-height: 34px;
+  border-radius: 8px;
+}
+
+[data-theme] .chat-shell .sidebar .workspace-group-sessions .session-title {
+  color: color-mix(in srgb, var(--a-ink) 86%, var(--a-bg));
+  font-size: 13px;
+  line-height: 20px;
+}
+
+[data-theme] .chat-shell .sidebar .workspace-group-sessions .is-active .session-title {
+  color: var(--a-ink);
+  font-weight: 540;
+}
+
+/* Remove horizontal rule above bottom host card */
+[data-theme] .sidebar-utilities {
+  border-top: 0 !important;
+  margin-top: 6px;
+  padding-top: 4px;
+}
+
+[data-theme] .sidebar .host-card {
+  min-height: 42px;
+  padding: 4px 8px;
+}
+
+/* ==========================================================================
+   4. Generous Breathing Room, Balanced Column Measure & ClearType 14px Grid
+   ========================================================================== */
+
+@media (min-width: 701px) {
+  [data-theme] .chat-shell {
+    --nav-width: 260px;
+  }
+
+  /* ~752px text measure (53~54 CJK chars/line at 14px) + wide calm white side margins */
+  [data-theme] .chat-shell :is(.conversation, .cc-conversation) {
+    max-width: 824px;
+    padding: 30px 36px 36px;
+  }
+
+  [data-theme] .chat-shell :is(.composer-wrap, .cc-composer-wrap) {
+    max-width: 824px;
+    padding: 6px 36px 13px;
+  }
+
+  /* Refined editorial prose: 14.5px Mac / 14px Windows with airy 1.82~1.84 line-height */
+  [data-theme] .assistant-message,
+  [data-theme] .cc-message,
+  [data-theme] .cc-assistant .markdown {
+    font-size: 14.5px;
+    line-height: 1.82;
+    letter-spacing: 0.01em;
+    margin-bottom: 24px;
+  }
+
+  [data-theme] .user-message,
+  [data-theme] .cc-user {
+    font-size: 14.5px;
+    line-height: 1.68;
+    padding: 10px 16px;
+    margin-bottom: 24px;
+  }
+
+  [data-theme] .markdown h1 { font-size: 19.5px; }
+  [data-theme] .markdown h2 { font-size: 17px; }
+  [data-theme] .markdown h3 { font-size: 15.5px; }
+  [data-theme] .markdown h4 { font-size: 14.5px; }
+
+  /* Calm, comfortable composer with soft outer halo */
+  [data-theme] .chat-shell :is(.composer, .cc-composer) > textarea {
+    font-size: 14.5px;
+    line-height: 1.6;
+    min-height: 30px;
+  }
+
+  [data-theme] .composer > textarea {
+    padding: 12px 16px 3px;
+  }
+
+  [data-theme] .composer-bar.composer-linked-bar {
+    min-height: 40px;
+    padding: 2px 10px 6px !important;
+  }
+
+  [data-theme] .cc-composer {
+    padding: 12px 14px 8px;
+  }
+
+  [data-theme] .cc-composer > textarea {
+    padding: 2px 6px 6px;
+  }
+
+  [data-theme] .chat-shell .composer-selectors {
+    max-width: 600px;
+    padding: 8px 6px 0;
+    gap: 4px;
+  }
+
+  [data-theme] .chat-shell .composer-selectors > .inline-selector {
+    height: 24px;
+    min-height: 24px;
+    padding: 2px 7px;
+    font-size: 11.5px;
+    color: var(--a-faint);
+    border-radius: 6px;
+  }
+
+  /* Windows ClearType sweet-spot calibration (14px = exact integer pixel grid at 100%/125%/150%) */
+  html[data-os="windows"][data-theme] .assistant-message,
+  html[data-os="windows"][data-theme] .cc-message,
+  html[data-os="windows"][data-theme] .cc-assistant .markdown {
+    font-size: 14px;
+    line-height: 1.84;
+    letter-spacing: 0.012em;
+  }
+
+  html[data-os="windows"][data-theme] .user-message,
+  html[data-os="windows"][data-theme] .cc-user,
+  html[data-os="windows"][data-theme] .chat-shell :is(.composer, .cc-composer) > textarea {
+    font-size: 14px;
+  }
+
+  /* Borderless single-line topbar (no horizontal rule cutting the page) */
+  [data-theme] .chat-shell :is(.topbar, .cc-header) {
+    height: 50px;
+    min-height: 50px;
+    padding: 0 22px;
+    gap: 8px;
+    border-bottom: 0;
+    background: var(--a-paper);
+  }
+
+  [data-theme] .chat-shell :is(.topbar-title, .cc-title) {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  [data-theme] .chat-shell .topbar-title > .workspace-tag,
+  [data-theme] .chat-shell .cc-title > .workspace-context {
+    order: -2;
+    margin: 0;
+    padding: 0;
+    flex: 0 1 auto;
+    max-width: 220px;
+    font-size: 13.5px;
+    line-height: 20px;
+    color: var(--a-muted);
+    font-weight: 450;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  [data-theme] .chat-shell .topbar-title > .workspace-tag > svg {
+    display: none;
+  }
+
+  [data-theme] .chat-shell :is(.topbar-title, .cc-title)::before {
+    content: "/";
+    order: -1;
+    color: var(--a-border);
+    font-size: 13.5px;
+    line-height: 20px;
+    flex-shrink: 0;
+    user-select: none;
+  }
+
+  [data-theme] .chat-shell .topbar-title > button:first-child,
+  [data-theme] .chat-shell .cc-title > button:first-child {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    padding: 3px 6px;
+    margin-left: -4px;
+    border-radius: 6px;
+    font-size: 13.5px;
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--a-ink);
+  }
+
+  [data-theme] .chat-shell .topbar-title strong,
+  [data-theme] .chat-shell .cc-title .cc-title-text {
+    font-size: 13.5px;
+    line-height: 20px;
+    font-weight: 500;
+    letter-spacing: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+  }
+
+  /* Quiet inline mode status aligned with the reading column */
+  [data-theme] .chat-shell .cc-mode-notice {
+    width: 100%;
+    max-width: 824px;
+    margin: 0 auto;
+    padding: 0 36px 2px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: var(--a-faint);
+  }
+}
+
+@media (min-width: 1680px) {
+  [data-theme] .chat-shell :is(.conversation, .cc-conversation),
+  [data-theme] .chat-shell :is(.composer-wrap, .cc-composer-wrap),
+  [data-theme] .chat-shell .cc-mode-notice {
+    max-width: 864px;
+  }
+}
+
+@media (max-width: 1000px) and (min-width: 701px) {
+  [data-theme] .chat-shell {
+    --nav-width: 238px;
+  }
+}
+
+@media (max-width: 700px) {
+  [data-theme] .cc-title .cc-title-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+  }
+}
+
+/* ==========================================================================
+   5. Guaranteed Arrowless Scrollbars on Windows / Desktop Blink & WebKit
+      (Note: ::-webkit-scrollbar MUST NOT follow :is(), and scrollbar-width
+       must be reset to auto so Chromium 121+ honors ::-webkit-scrollbar!)
+   ========================================================================== */
+
+[data-theme] .chat-shell :is(.scroll-area, .cc-scroll),
+[data-theme] .chat-shell .sidebar :is(.session-list, .workspace-session-tree) {
+  scrollbar-gutter: auto !important;
+}
+
+@media (pointer: fine) {
+  @supports selector(::-webkit-scrollbar) {
+    html[data-theme],
+    html[data-theme] * {
+      scrollbar-width: auto !important;
+      scrollbar-color: initial !important;
+    }
+
+    html[data-theme] ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    html[data-theme] ::-webkit-scrollbar-button {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+
+    html[data-theme] ::-webkit-scrollbar-track,
+    html[data-theme] ::-webkit-scrollbar-corner {
+      background: transparent !important;
+    }
+
+    html[data-theme] ::-webkit-scrollbar-thumb {
+      background: color-mix(in srgb, var(--a-ink) 14%, transparent);
+      border-radius: 999px;
+    }
+
+    html[data-theme] ::-webkit-scrollbar-thumb:hover {
+      background: color-mix(in srgb, var(--a-ink) 28%, transparent);
+    }
+  }
+}
+
+/* ==========================================================================
+   6. Code Anywhere Multi-Engine Brand Switcher & 3-Engine Antigravity Unification
+   ========================================================================== */
+
+[data-theme] .chat-shell .sidebar .wordmark em {
+  color: var(--a-ink);
+  font-weight: 500;
+}
+
+.engine-mark {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.engine-switcher-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+[data-theme] .sidebar-engines {
+  display: grid;
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.02fr) minmax(0, 1.46fr) 22px;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  margin: 0 0 6px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--a-ink) 5%, var(--a-bg));
+}
+
+[data-theme] .sidebar-engines a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3.5px;
+  min-height: 28px;
+  padding: 3px 3px;
+  border-radius: 7px;
+  font-size: 11.5px;
+  line-height: 18px;
+  font-weight: 460;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+[data-theme] .sidebar-engines a > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.engine-catalog-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--a-muted);
+  cursor: pointer;
+}
+
+.engine-catalog-trigger:hover,
+.engine-catalog-trigger.is-open {
+  background: var(--a-panel);
+  color: var(--a-ink);
+}
+
+.engine-catalog-popover {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 4px;
+  right: 4px;
+  z-index: 60;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--a-panel);
+  border: 1px solid var(--a-line);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--a-ink) 12%, transparent), 0 2px 6px color-mix(in srgb, var(--a-ink) 5%, transparent);
+}
+
+.engine-catalog-section-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px 5px;
+  font-size: 10.5px;
+  font-weight: 550;
+  color: var(--a-faint);
+  letter-spacing: 0.02em;
+}
+
+.engine-catalog-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--a-ink);
+  transition: background-color 0.12s ease;
+}
+
+a.engine-catalog-item:hover {
+  background: color-mix(in srgb, var(--a-ink) 4.5%, var(--a-panel));
+}
+
+.engine-catalog-item.is-selected {
+  background: color-mix(in srgb, var(--a-ink) 5.5%, var(--a-panel));
+}
+
+.engine-catalog-item.is-planned {
+  opacity: 0.68;
+  cursor: default;
+}
+
+.engine-catalog-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--a-ink) 4%, var(--a-panel));
+  flex-shrink: 0;
+}
+
+.engine-catalog-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.engine-catalog-copy strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 580;
+  line-height: 1.35;
+}
+
+.engine-catalog-copy strong em {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--a-control);
+  color: var(--a-muted);
+}
+
+.engine-catalog-copy small {
+  display: block;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--a-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.engine-catalog-check {
+  color: var(--a-ink);
+  flex-shrink: 0;
+}
+
+.engine-catalog-divider {
+  height: 1px;
+  margin: 5px 6px;
+  background: var(--a-line);
+}
+
+/* Header engine badge across Pi, Claude, and Antigravity */
+.header-engine-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+@media (min-width: 701px) {
+  [data-theme] .chat-shell :is(.topbar-title, .cc-title) > .header-engine-badge {
+    order: -3;
+    margin-right: 1px;
+  }
+}
+
+@media (max-width: 700px) {
+  .header-engine-badge {
+    display: none;
+  }
+}
+
+/* Shared Antigravity-style classes available even before lazy-loading Claude/Agy */
+[data-theme] .cc-icon {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 34px;
+  height: 34px;
+  border: 0;
+  background: transparent;
+  border-radius: 8px;
+  padding: 5px;
+  color: var(--a-muted);
+  flex-shrink: 0;
+}
+
+[data-theme] .cc-mobile {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  [data-theme] .cc-mobile {
+    display: inline-flex;
+  }
+
+  [data-theme] .cc-desktop {
+    display: none;
+  }
+}
+
+[data-theme] .cc-icon:not(:disabled):hover {
+  background: var(--a-control);
+  color: var(--a-ink);
+}
+
+[data-theme] .cc-function-button {
+  width: auto;
+  height: 34px;
+  gap: 5px;
+  font-size: 12px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  color: var(--a-muted);
+}
+
+[data-theme] .topbar .result-button {
+  width: auto;
+  min-width: 34px;
+  height: 34px;
+  min-height: 34px;
+  padding: 5px 8px;
+  gap: 5px;
+  font-size: 12px;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: none;
+  background: transparent;
+  color: var(--a-muted);
+}
+
+[data-theme] .topbar .result-button:hover {
+  background: var(--a-control);
+  color: var(--a-ink);
+}
+
+[data-theme] .topbar .result-button.selected {
+  background: var(--a-control);
+  color: var(--a-ink);
+}
+
+[data-theme] .topbar .header-menu-trigger,
+[data-theme] .topbar > .icon {
+  width: 34px;
+  height: 34px;
+  min-height: 34px;
+  flex-basis: 34px;
+  border-radius: 8px;
+  color: var(--a-muted);
+}
+
+[data-theme] .composer-bar > .cc-icon:not(.cc-function-button) {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 8px;
+}
+
+/* Unify Pi's 3-column selector strip with Antigravity's full-width selector strip */
+[data-theme] .conversation-model-picker.composer-route-fields {
+  max-width: none;
+  width: 100%;
+}
+
+/* Unify Pi, Claude, and Antigravity empty welcome screens to Antigravity's clean poise */
+[data-theme] .cc-welcome,
+[data-theme] .welcome.cc-welcome {
+  padding: clamp(48px, 13vh, 128px) 0 40px;
+  text-align: center;
+}
+
+.engine-welcome-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 16px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--a-ink) 4%, var(--a-paper));
+  border: 1px solid var(--a-line);
+}
+
+[data-theme] .cc-welcome h1,
+[data-theme] .welcome.cc-welcome h1 {
+  font-size: 26px;
+  font-weight: 620;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+  margin: 0 0 12px;
+  color: var(--a-ink);
+}
+
+[data-theme] .cc-welcome p,
+[data-theme] .welcome.cc-welcome > p {
+  max-width: 520px;
+  margin: 0 auto 20px;
+  font-size: 14px;
+  line-height: 1.78;
+  color: var(--a-muted);
+}
+
+[data-theme] .cc-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 16px;
+  min-height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--a-ink);
+  background: var(--a-ink);
+  color: var(--a-paper);
+  font-size: 13px;
+  font-weight: 520;
+}
+
+[data-theme] .cc-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--a-ink) 84%, var(--a-paper));
+}
+
+@media (max-width: 700px) {
+  [data-theme] .cc-welcome h1,
+  [data-theme] .welcome.cc-welcome h1 {
+    font-size: 23px;
+  }
+}
+
+/* ==========================================================================
+   7. Universal Cross-Engine Skin Switching & Full Theme Coverage
+   ========================================================================== */
+
+[data-theme] .sidebar .host-card {
+  gap: 6px;
+}
+
+[data-theme] .sidebar .host-card > div {
+  margin-right: auto;
+}
+
+[data-theme] .modal:is(.appearance-modal, .engine-settings-dialog) {
+  width: min(680px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  background: var(--a-paper);
+  background-image: none;
+  color: var(--a-ink);
+}
+
+[data-theme] .engine-settings-dialog > .settings-tabs {
+  display: flex;
+  flex-shrink: 0;
+  gap: 5px;
+  padding: 0 0 12px;
+  margin: 0 0 18px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--a-line);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+[data-theme] .engine-settings-dialog .settings-tabs button {
+  min-height: 38px;
+  padding: 7px 13px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ui-muted);
+  font-size: 13.5px;
+  font-weight: 450;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+[data-theme] .engine-settings-dialog .settings-tabs button.active {
+  background: var(--ui-selected);
+  color: var(--a-ink);
+  font-weight: 600;
+  box-shadow: none;
+}
+
+[data-theme] .engine-settings-dialog .settings-tabs button:not(.active):hover {
+  background: var(--ui-hover);
+}
+
+/* Complete theme-token mapping for Claude & Antigravity surfaces and dialogs */
+[data-theme] .cc-dialog {
+  color: var(--a-ink);
+  background: var(--a-paper);
+  background-image: none;
+}
+
+[data-theme] .cc-dialog p {
+  color: var(--a-muted);
+}
+
+[data-theme] .cc-muted {
+  color: var(--a-muted) !important;
+}
+
+[data-theme] .cc-error {
+  color: var(--a-red) !important;
+}
+
+[data-theme] .cc-secondary {
+  background: var(--a-control);
+  border: 1px solid var(--a-line);
+  color: var(--a-ink);
+}
+
+[data-theme] .cc-secondary:not(:disabled):hover {
+  background: var(--ui-selected);
+}
+
+[data-theme] .cc-profile {
+  background: var(--a-panel);
+  border-color: var(--a-line);
+  color: var(--a-ink);
+}
+
+[data-theme] .cc-profile small {
+  color: var(--a-muted);
+}
+
+[data-theme] .cc-command-list button {
+  color: var(--a-ink);
+}
+
+[data-theme] .cc-command-list button:not(:disabled):hover {
+  background: var(--ui-hover);
+}
+
+[data-theme] .cc-command-list small,
+[data-theme] .cc-command-list code {
+  color: var(--a-muted);
+}
+
+[data-theme] .cc-info,
+[data-theme] .cc-confirm-preview,
+[data-theme] .cc-plan-text,
+[data-theme] .cc-message .markdown pre {
+  background: var(--code-fill);
+  color: var(--a-ink);
+}
+
+[data-theme] .cc-task,
+[data-theme] .cc-file-row {
+  border-bottom-color: var(--a-line);
+}
+
+[data-theme] .cc-file-row > a,
+[data-theme] .cc-file-row > button:first-child {
+  color: var(--a-ink);
+}
+
+[data-theme] .cc-file-row > button:last-child {
+  color: var(--a-muted);
+}
+
+[data-theme] .cc-banner {
+  background: var(--a-amber-bg);
+  border-color: var(--a-amber-line);
+  color: var(--a-amber);
+}
+
+[data-theme] .cc-banner.cc-notice {
+  background: var(--a-panel);
+  border-color: var(--a-line);
+  color: var(--a-ink);
+}
+
+[data-theme] .cc-approval {
+  background: var(--a-panel);
+  border-color: var(--a-line);
+  color: var(--a-ink);
+  box-shadow: none;
+}
+
+[data-theme] .cc-approval > header > svg {
+  color: var(--a-accent);
+}
+
+[data-theme] .cc-answer-options button {
+  background: var(--a-control);
+  border-color: var(--a-line);
+  color: var(--a-ink);
+}
+
+[data-theme] .cc-answer-options button[aria-checked=true] {
+  background: var(--a-soft);
+  border-color: var(--a-accent);
+}
+
+[data-theme] .cc-approval input:not([type=checkbox]),
+[data-theme] .cc-approval select {
+  background: var(--a-paper);
+  border-color: var(--a-line);
+  color: var(--a-ink);
+}
+
+[data-theme] .cc-run-error {
+  background: var(--a-red-bg);
+  border-left-color: var(--a-red);
+  color: var(--a-red);
+}
+
+[data-theme] .cc-run-error p,
+[data-theme] .cc-run-error small {
+  color: var(--a-red);
+}
+
+[data-theme] .cc-attachments > span {
+  background: var(--a-panel);
+  border: 1px solid var(--a-line);
+  color: var(--a-ink);
+}
+
+[data-theme] .cc-jump {
+  background: var(--a-panel);
+  border-color: var(--a-line);
+  color: var(--a-ink);
+}
+
+[data-theme] .agy-undo-tabs button.selected {
+  background: var(--a-panel);
+  color: var(--a-ink);
+}
+
+@media (max-width: 620px) {
+  [data-theme] .modal:is(.appearance-modal, .engine-settings-dialog) .theme-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+}
+
+@media (max-width: 380px) {
+  .topbar-theme-button {
+    display: none !important;
+  }
+}
+
+/* Antigravity compact multi-column account dashboard & tier badges */
+@media (min-width: 781px) {
+  [data-theme] .agy-functions.modal {
+    width: min(1060px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+  }
+}
+
+[data-theme] .agy-function-body .agy-accounts-intro {
+  margin: 0 0 8px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+[data-theme] .agy-accounts-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+
+[data-theme] .agy-accounts-toolbar > .agy-oauth {
+  margin: 0;
+  flex: 0 1 auto;
+}
+
+[data-theme] .agy-accounts-toolbar > .agy-oauth:has(.agy-oauth-pending) {
+  flex: 1 1 100%;
+}
+
+[data-theme] .agy-accounts-toolbar .agy-oauth > .agy-action-row {
+  margin: 0;
+}
+
+[data-theme] .agy-accounts-toolbar :is(.primary, .agy-refresh-list-btn) {
+  min-height: 32px;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  border-radius: 8px;
+}
+
+[data-theme] .agy-account-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+  align-items: start;
+}
+
+@media (max-width: 780px) {
+  [data-theme] .agy-account-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+[data-theme] .agy-account.agy-account-compact {
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--a-line);
+  background: var(--a-panel);
+}
+
+[data-theme] .agy-account.agy-account-compact.is-disabled {
+  opacity: 0.72;
+}
+
+[data-theme] .agy-account.agy-account-compact > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+[data-theme] .agy-account-head-main {
+  min-width: 0;
+  flex: 1;
+}
+
+[data-theme] .agy-account > header .agy-account-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 6px;
+  min-width: 0;
+}
+
+[data-theme] .agy-account.agy-account-compact > header strong {
+  font-size: 13px;
+  font-weight: 580;
+  line-height: 1.35;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+[data-theme] .agy-account.agy-account-compact > header small {
+  font-size: 11px;
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+[data-theme] .agy-account.agy-account-compact .agy-account-health {
+  margin-top: 0;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--a-muted);
+}
+
+[data-theme] .agy-account.agy-account-compact .agy-account-health[data-health="ready"] {
+  color: var(--a-accent);
+}
+
+[data-theme] .agy-account.agy-account-compact > header .agy-checkbox {
+  margin: 0;
+  font-size: 11.5px;
+  gap: 5px;
+  color: var(--a-muted);
+  flex-shrink: 0;
+}
+
+[data-theme] .agy-account.agy-account-compact > header .agy-checkbox input {
+  width: 14px;
+  height: 14px;
+}
+
+[data-theme] .agy-tier-badge {
+  display: inline-flex;
+  align-items: center;
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 560;
+  line-height: 1.35;
+  padding: 1px 6.5px;
+  border-radius: 999px;
+  background: var(--a-control);
+  color: var(--a-muted);
+  white-space: nowrap;
+}
+
+[data-theme] .agy-tier-badge[data-tier*="Ultra"] {
+  background: color-mix(in srgb, #7c4dff 12%, var(--a-paper));
+  color: color-mix(in srgb, #5b2fd6 82%, var(--a-ink));
+}
+
+[data-theme] .agy-tier-badge[data-tier*="Pro"] {
+  background: color-mix(in srgb, var(--a-accent) 12%, var(--a-paper));
+  color: color-mix(in srgb, var(--a-accent) 92%, var(--a-ink));
+}
+
+[data-theme] .agy-account.agy-account-compact > :is(.inline-error, .agy-hint) {
+  margin: 5px 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+[data-theme] .agy-account.agy-account-compact .agy-quota-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 12px;
+  margin: 7px 0 5px;
+}
+
+[data-theme] .agy-account.agy-account-compact .agy-quota-grid > .agy-quota-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  background: transparent;
+  border-radius: 0;
+  min-width: 0;
+}
+
+[data-theme] .agy-quota-row .agy-quota-name {
+  flex: 0 0 auto;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--a-muted);
+  white-space: nowrap;
+}
+
+[data-theme] .agy-quota-row .agy-quota-name i {
+  font-style: normal;
+  color: var(--a-faint);
+}
+
+[data-theme] .agy-account.agy-account-compact .agy-quota-row progress {
+  flex: 1 1 0;
+  min-width: 28px;
+  height: 5px;
+  margin: 0;
+  accent-color: var(--a-accent);
+}
+
+[data-theme] .agy-quota-row .agy-quota-pct {
+  flex: 0 0 auto;
+  min-width: 32px;
+  white-space: nowrap;
+  text-align: right;
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--a-muted);
+}
+
+[data-theme] .agy-quota-row .agy-quota-pct.is-low {
+  color: var(--a-red);
+}
+
+[data-theme] .agy-account.agy-account-compact .agy-quota-empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 11px;
+}
+
+[data-theme] .agy-account.agy-account-compact .agy-account-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px 5px;
+  margin: 3px 0 6px;
+}
+
+[data-theme] .agy-account.agy-account-compact .agy-account-checks small {
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--a-faint);
+}
+
+[data-theme] .agy-account-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px 8px;
+  padding-top: 5px;
+  border-top: 1px solid color-mix(in srgb, var(--a-line) 65%, transparent);
+}
+
+[data-theme] .agy-account.agy-account-compact .agy-action-row {
+  margin: 0;
+  gap: 5px;
+}
+
+[data-theme] .agy-account.agy-account-compact .agy-action-row > button {
+  min-height: 26px;
+  padding: 3px 8px;
+  font-size: 11.5px;
+  border-radius: 6px;
+}
+
+[data-theme] .agy-account.agy-account-compact .agy-account-models {
+  margin: 0;
+  font-size: 11px;
+  color: var(--a-muted);
+}
+
+[data-theme] .agy-account.agy-account-compact .agy-account-models > summary {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--a-faint);
+}
+
+[data-theme] .agy-account.agy-account-compact .agy-account-models[open] {
+  flex: 1 1 100%;
+  margin-top: 4px;
+  max-height: 160px;
+}
+
+[data-theme] .agy-account.agy-account-compact .agy-rt-manual {
+  margin-top: 6px;
+}
+
+[data-theme] .agy-account.agy-account-compact .agy-rt-manual input {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 4px 7px;
+}
+
+@media (max-width: 480px) {
+  [data-theme] .agy-account.agy-account-compact .agy-quota-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

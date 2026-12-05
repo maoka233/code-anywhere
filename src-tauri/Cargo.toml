@@ -1,0 +1,10 @@
+[package]
+name = "pi-anywhere-desktop"
+version = "0.1.0"
+description = "A lightweight window onto your native Pi agent"
+authors = ["Pi Anywhere"]
+edition = "2021"
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+[dependencies]
+tauri = { version = "2", features = [] }

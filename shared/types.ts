@@ -1,0 +1,17 @@
+export type RunState = 'queued' | 'starting' | 'running' | 'retrying' | 'waiting_for_user' | 'cancelling' | 'completed' | 'failed' | 'cancelled' | 'interrupted';
+export const activeStates: RunState[] = ['queued','starting','running','retrying','waiting_for_user','cancelling'];
+export interface Workspace { id: string; name: string; path: string; created_at: number }
+export interface Session { id: string; workspace_id: string; title: string; pi_path: string; provider: string; model: string; thinking: string; archived: number; created_at: number; updated_at: number }
+export interface Run { id: string; session_id: string; operation_id: string; state: RunState; message: string; attachments: string[]; started_at: number | null; ended_at: number | null; error: string | null; created_at: number; baseline?: string | null; changes?: string | null }
+export interface ToolRecord { id: string; name: string; args: Record<string, unknown>; output: string; state: 'running'|'completed'|'failed'; started_at: number; ended_at?: number }
+export interface NativeMessage { entryId?:string; role: string; content: any; timestamp?: number; stopReason?: string; errorMessage?: string; toolCallId?: string; toolName?: string; isError?: boolean; usage?: any }
+export interface UiRequest { id: string; method: string; title?: string; message?: string; options?: string[]; placeholder?: string; prefill?: string; timeout?: number; expires_at: number | null }
+export interface CompactionStatus {progress?:{completed:number;total:number;hits:number};state:'running'|'completed'|'failed'|'cancelled';reason:string;startedAt:number;endedAt?:number;error?:string;tokensBefore?:number;estimatedTokensAfter?:number;retry?:{attempt:number;nextAt:number}}
+export interface ProviderRequest {state:'sending'|'responded';provider:string;model:string;api:string;at:number;status?:number}
+export interface TaskActivity {providerRequest?:ProviderRequest;notice?:{kind:'repetitive_output';since:number};phase:'starting'|'model'|'tool'|'compaction'|'retry'|'waiting'|'finishing';lastProgressAt:number;phaseStartedAt:number;toolName?:string;deadlineAt?:number;checkedAt?:number}
+export interface Projection { activity?:TaskActivity; compaction?:CompactionStatus; retry?: {attempt:number; maxAttempts:number; error:string; nextAt:number}; messages: NativeMessage[]; current: NativeMessage | null; tools: ToolRecord[]; queue: { steering: string[]; followUp: string[] }; ui: UiRequest[]; status: string; updated_at: number }
+export interface ModelChoice { reasoningParameterEnabled?:boolean; api?:string; id: string; provider: string; name: string; reasoning: boolean; input: string[]; contextWindow?: number }
+export interface MessageVersionControl {groupId:string;currentId:string;index:number;total:number;choices:{id:string;kind:string}[]}
+export interface Snapshot { versions?:{leafId:string|null;controls:Record<string,MessageVersionControl>;fallback?:MessageVersionControl}; lineage?:{parent:Session|null;kind?:string;entryId?:string;branches:Session[]}; session: Session; workspace: Workspace; run: Run | null; runs: Run[]; projection: Projection; cursor: number; attachments: Attachment[] }
+export interface Attachment { id: string; session_id: string; name: string; path: string; mime: string; size: number; created_at: number }
+export interface WireEvent { seq: number; session_id: string | null; run_id: string | null; type: string; data: any; created_at: number }

@@ -1,0 +1,11 @@
+/* Antigravity shares the existing chat shell, typography and composer. */
+.agy-app .cc-approval pre,.agy-settings pre{max-width:100%;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.agy-settings .agy-capabilities{display:grid;gap:8px;margin:18px 0;padding-top:14px;border-top:1px solid var(--a-line)}
+.agy-settings .agy-capabilities p{margin:0;line-height:1.7;color:var(--a-muted)}
+.agy-settings .agy-capabilities strong{display:block;color:var(--a-ink);font-weight:600}
+.agy-settings .export-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;margin-top:8px}
+.agy-app .cc-welcome p{max-width:550px;margin-inline:auto;line-height:1.85}
+.agy-app .cc-approval{overflow-wrap:anywhere;max-width:100%}
+.agy-app .cc-composer-bottom>span{min-width:0}
+.agy-app .cc-mode-notice{overflow-wrap:anywhere;max-height:64px;overflow-y:auto;flex-shrink:0}
+@media(max-width:700px){.agy-app .cc-welcome h1{font-size:28px}.agy-app .cc-welcome{padding-block:26px}.agy-app .cc-mode-notice{font-size:11px;line-height:1.6}}

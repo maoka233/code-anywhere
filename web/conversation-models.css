@@ -1,0 +1,26 @@
+/* Direct, native dropdowns share the action row; no intermediate modal. */
+[data-theme] .conversation-model-picker.composer-route-fields{display:flex;flex-direction:row;align-items:center;gap:5px;flex:1 1 auto;min-width:0;max-width:550px;width:auto}
+[data-theme] .inline-selector{position:relative;display:inline-flex;align-items:center;justify-content:flex-start;gap:4px;min-width:0;height:40px;padding:6px 7px;margin:0;border:0;border-radius:10px;background:transparent;box-shadow:none;color:var(--a-ink);font-size:13px;font-weight:450;line-height:1.3;cursor:pointer}
+.inline-selector-value{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.inline-selector>svg{flex-shrink:0;color:var(--a-muted);width:12px;height:12px;pointer-events:none}
+[data-theme] .inline-selector>select{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;border:0;font-size:16px;cursor:inherit;appearance:auto}
+[data-theme] .inline-selector:focus-within{outline:2px solid var(--a-border);outline-offset:0;background:color-mix(in srgb,var(--a-ink) 4%,transparent)}
+[data-theme] .inline-selector[data-disabled=true]{color:var(--a-muted);cursor:default}
+[data-theme] .route-provider{flex:0 1 auto;max-width:130px;min-width:42px}
+[data-theme] .route-model.model-picker-trigger{flex:0 1 auto;max-width:285px;min-width:60px;width:auto}
+[data-theme] .route-thinking{flex:0 0 auto;max-width:100px;min-width:40px}
+[data-theme] .awaiting-model .route-model{color:var(--a-accent);background:var(--a-soft)}
+[data-theme] .inline-configure{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:6px;border-radius:10px;color:var(--a-accent);font-size:12px;white-space:nowrap}
+[data-theme] .run-status>.inline-selector{flex:0 0 auto;height:32px;margin-left:auto;min-width:72px;max-width:112px;padding:4px;font-size:11px;color:var(--a-muted)}
+.route-pending-notice{display:flex;align-items:center;gap:8px;margin:4px 12px 9px;border:1px solid var(--a-amber-line);border-radius:9px;background:var(--a-amber-bg);color:var(--a-amber);padding:9px 10px;font-size:11px;line-height:1.65}
+.route-pending-notice>span{min-width:0;overflow-wrap:anywhere;flex:1}
+.route-pending-notice button{white-space:nowrap;color:inherit;padding:5px 7px;border-radius:6px;text-decoration:underline;text-underline-offset:3px}
+@media(hover:hover){[data-theme] .inline-selector:not([data-disabled]):hover{background:color-mix(in srgb,var(--a-ink) 5%,transparent)}}
+@media(max-width:700px){
+ [data-theme] .conversation-model-picker.composer-route-fields{max-width:none;gap:1px;flex:1 1 0}
+ [data-theme] .inline-selector{height:44px;padding:5px 4px;font-size:13px;gap:3px}
+ [data-theme] .route-provider{flex:0 1 68px;max-width:84px;min-width:40px}
+ [data-theme] .route-model.model-picker-trigger{flex:1 1 auto;max-width:240px;min-width:48px;width:auto;padding:5px 4px;gap:3px;font-size:13px}
+ [data-theme] .route-thinking{flex:0 0 auto;min-width:38px;max-width:72px}
+ [data-theme] .run-status>.inline-selector{min-height:34px;height:34px;padding:4px;font-size:10px}
+}

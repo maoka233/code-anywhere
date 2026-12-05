@@ -1,0 +1,83 @@
+/* Shared chat shell: one bounded viewport, independent history scroll, and a nonshrinking composer. */
+html,body,#root{width:100%;height:100%;min-width:0;min-height:0;margin:0;overflow:hidden}
+[data-theme] .chat-shell{--nav-width:288px;position:fixed;inset:var(--viewport-offset-top,0px) 0 auto;display:flex;width:100%;height:min(var(--viewport-height,100dvh),100dvh);max-height:min(var(--viewport-height,100dvh),100dvh);min-height:0;overflow:hidden;padding:0;gap:0;background:var(--a-paper);color:var(--a-ink);font-family:inherit;letter-spacing:0;isolation:isolate}
+[data-theme] .cc-app.chat-shell{--cc-bg:var(--a-paper);--cc-sidebar:var(--a-bg);--cc-text:var(--a-ink);--cc-muted:var(--a-muted);--cc-border:var(--a-line);--cc-soft:var(--composer-fill);--cc-accent:var(--a-accent)}
+[data-theme] .chat-shell>:is(.main,.cc-main){display:flex;flex-direction:column;flex:1 1 0;min-width:0;min-height:0;height:100%;max-height:100%;overflow:hidden;border:0;border-radius:0;box-shadow:none;background:var(--a-paper)}
+[data-theme] .chat-shell :is(.topbar,.cc-header){flex:0 0 auto;min-width:0;max-width:100%}
+[data-theme] .chat-shell :is(.scroll-area,.cc-scroll){flex:1 1 0;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-gutter:stable;background:var(--a-paper)}
+[data-theme] .chat-shell :is(.conversation,.cc-conversation){width:100%;max-width:1160px;min-width:0;margin-inline:auto;padding-inline:28px}
+[data-theme] .chat-shell :is(.composer-wrap,.cc-composer-wrap){flex:0 0 auto;width:100%;max-width:1160px;min-width:0;min-height:0;padding:6px 26px max(8px,env(safe-area-inset-bottom));margin:0 auto;background:var(--a-paper);position:relative}
+[data-theme] .chat-shell :is(.composer,.cc-composer){min-width:0;margin:0;background:var(--composer-fill);border-radius:22px;box-shadow:none}
+[data-theme] .chat-shell :is(.composer,.cc-composer)>textarea{max-height:min(180px,calc(var(--viewport-height,100dvh)*.22));min-height:32px;min-width:0;overflow-y:auto;overscroll-behavior:contain;resize:none;font-size:16px;line-height:1.6}
+[data-theme] .chat-shell :is(.attachment-pills,.cc-attachments){max-height:min(90px,calc(var(--viewport-height,100dvh)*.15));overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+[data-theme] .chat-shell :is(.send-error,.image-input-warning,.route-pending-notice){max-height:80px;overflow-y:auto;overflow-wrap:anywhere;flex-shrink:0}
+[data-theme] .chat-shell :is(.connection-banner,.archive-banner,.lineage-bar,.cc-banner){max-height:min(88px,calc(var(--viewport-height,100dvh)*.15));min-height:0;overflow-y:auto;overflow-x:hidden;overflow-wrap:anywhere;flex-shrink:0}
+[data-theme] .chat-shell .composer-linked-bar>.spacer{display:block;flex:1;min-width:0}
+[data-theme] .chat-shell .composer-footer{display:none}
+/* Each engine renders precisely the same navigation component and rows. */
+[data-theme] .chat-shell>.app-sidebar{width:var(--nav-width);flex:0 0 var(--nav-width);height:100%;min-height:0;min-width:0;display:flex;padding:16px 14px 10px;background:var(--a-bg);overflow:hidden;transform:none;border-right:1px solid color-mix(in srgb,var(--a-line) 60%,transparent);border-radius:0;box-shadow:none}
+[data-theme] .chat-shell .sidebar .wordmark{font-size:18px;letter-spacing:-.4px;margin-bottom:10px;flex-shrink:0}
+.sidebar-engines{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,.95fr) minmax(0,1.4fr);gap:3px;padding:3px;margin:0 0 8px;border-radius:10px;background:color-mix(in srgb,var(--a-ink) 5%,transparent);flex-shrink:0}
+.sidebar-engines a{display:flex;gap:5px;align-items:center;justify-content:center;padding:7px 4px;min-height:34px;min-width:0;border-radius:7px;font-size:12px;line-height:20px;color:var(--nav-secondary);text-decoration:none;box-shadow:none}
+.sidebar-engines a[aria-current=page]{color:var(--a-ink);background:var(--a-panel);font-weight:600}
+.sidebar-engines a:hover{background:var(--a-panel)}
+[data-theme] .chat-shell .sidebar .new-chat{justify-content:flex-start;gap:9px;flex-shrink:0}
+[data-theme] .chat-shell .sidebar .session-list{flex:1 1 0;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+[data-theme] .chat-shell .sidebar .session-meta{overflow:hidden}
+[data-theme] .chat-shell .sidebar .session-workspace{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+[data-theme] .chat-shell .sidebar .sidebar-utilities{flex-shrink:0}
+[data-theme] .chat-shell .sidebar-extra{max-height:110px;overflow-y:auto;overflow-x:hidden;font-size:11px;overflow-wrap:anywhere}
+[data-theme] .chat-shell .cc-legacy{padding:6px 11px;color:var(--nav-secondary)}
+[data-theme] .chat-shell .cc-legacy small{font-size:11px}
+/* Shared native-select skin: equal columns instead of content-dependent spacing. */
+[data-theme] .chat-shell .composer-selectors{display:grid;grid-template-columns:repeat(var(--selector-columns),minmax(0,1fr));align-items:stretch;gap:8px;width:100%;min-width:0;max-width:none;margin:0;padding:5px 4px 0;overflow:visible;flex:none}
+[data-theme] .chat-shell .composer-selectors>.inline-selector{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;min-width:0;max-width:none;height:36px;min-height:36px;margin:0;padding:6px 10px;background:transparent;color:var(--a-muted);font-size:12px;line-height:1.3;border:0;border-radius:9px}
+[data-theme] .chat-shell .composer-selectors .inline-selector-value{flex:1;min-width:0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+[data-theme] .chat-shell .composer-selectors .inline-selector>select{position:absolute;inset:0;display:block;opacity:0;width:100%;height:100%;min-width:0;max-width:none;margin:0;padding:0;border:0;font-size:16px;cursor:inherit;appearance:auto}
+[data-theme] .chat-shell .composer-selectors>.inline-configure{min-width:0;max-width:100%;width:100%;height:36px;overflow:hidden}
+/* No dialog may acquire an invisible horizontal scroll range from a long command or URL. */
+[data-theme] dialog.modal{min-width:0;max-width:calc(100vw - 24px);overflow-x:hidden;overscroll-behavior-x:none;overscroll-behavior-y:contain;overflow-wrap:anywhere}
+[data-theme] dialog.modal .modal-head{min-width:0}
+[data-theme] dialog.modal .modal-head h2{min-width:0;overflow-wrap:anywhere}
+[data-theme] dialog.modal.cc-dialog{max-height:calc(var(--viewport-height,100dvh) - 24px)}
+[data-theme] .cc-command-list{display:flex;flex-direction:column;min-width:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-x:none;overscroll-behavior-y:contain;touch-action:pan-y pinch-zoom}
+[data-theme] .cc-command-list>button{flex:0 0 auto;min-height:66px;height:auto}
+[data-theme] .cc-command-list>button strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[data-theme] .cc-command-list>button small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.6;max-height:3.2em}
+[data-theme] .cc-command-list>button{width:100%;min-width:0;max-width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(48px,30%);gap:12px}
+[data-theme] .cc-command-list>button>span{min-width:0;max-width:100%;overflow-wrap:anywhere}
+[data-theme] .cc-command-list>button code{min-width:0;width:100%;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:right}
+[data-theme] .modal.cc-command-dialog{position:fixed;inset:var(--viewport-offset-top,0px) 0 auto;margin:12px auto;width:min(580px,calc(100% - 24px));max-width:calc(100% - 24px);height:min(700px,calc(var(--viewport-height,100dvh) - 24px));max-height:calc(var(--viewport-height,100dvh) - 24px);display:flex;flex-direction:column;min-height:0;padding:20px;overflow:hidden;box-sizing:border-box;animation:none!important}
+[data-theme] .cc-command-dialog>.modal-head{flex:0 0 auto;margin:0 0 6px}
+[data-theme] .cc-command-dialog>.cc-command-search{flex:0 0 auto;margin:8px 0 12px}
+[data-theme] .cc-command-dialog>.cc-command-list{flex:1 1 0;min-height:0;max-height:none;scrollbar-gutter:stable}
+[data-theme] .cc-command-dialog>:is(.cc-muted,.cc-compat-link){flex:0 0 auto;font-size:11px;margin:8px 0 0;line-height:1.6}
+@media(min-width:701px){
+ [data-theme] .chat-shell.sidebar-collapsed>.app-sidebar{display:none}
+}
+@media(max-width:1000px) and (min-width:701px){[data-theme] .chat-shell{--nav-width:250px}}
+@media(max-width:700px){
+ [data-theme] .chat-shell{padding-top:env(safe-area-inset-top)}
+ [data-theme] .chat-shell>.app-sidebar{position:absolute;inset:0 auto 0 0;width:min(340px,91%);height:100%;z-index:46;padding:calc(16px + env(safe-area-inset-top)) 14px calc(10px + env(safe-area-inset-bottom));transform:translateX(-101%);transition:transform .18s ease;border:0;border-radius:0 22px 22px 0;visibility:visible;box-shadow:none}
+ [data-theme] .chat-shell.sidebar-open>.app-sidebar{transform:translateX(0);box-shadow:var(--a-floating)}
+ [data-theme] .chat-shell:not(.sidebar-open)>.app-sidebar{pointer-events:none}
+ [data-theme] .chat-shell>.sidebar-backdrop{display:block;position:absolute;inset:0;z-index:45;backdrop-filter:none;background:#15181e55}
+ [data-theme] .chat-shell :is(.scroll-area,.cc-scroll){scrollbar-gutter:auto}
+ [data-theme] .chat-shell :is(.conversation,.cc-conversation){padding-inline:17px}
+ [data-theme] .chat-shell :is(.composer-wrap,.cc-composer-wrap){padding:5px 11px max(7px,env(safe-area-inset-bottom))}
+ [data-theme] .chat-shell .composer-selectors{gap:3px;padding:4px 0 0}
+ [data-theme] .chat-shell .composer-selectors>.inline-selector{height:40px;min-height:40px;padding:5px 5px;font-size:11px;gap:3px}
+ [data-theme] .chat-shell .sidebar .search input{font-size:16px}
+ [data-theme] .modal.cc-command-dialog{padding:16px}
+}
+@media(max-height:480px){
+ [data-theme] .chat-shell :is(.topbar,.cc-header){min-height:48px;padding-top:6px;padding-bottom:6px}
+ [data-theme] .chat-shell :is(.composer-wrap,.cc-composer-wrap){padding-top:3px;padding-bottom:4px}
+ [data-theme] .chat-shell .composer-selectors{padding-top:1px}
+ [data-theme] .chat-shell :is(.composer,.cc-composer){padding-top:6px;padding-bottom:5px}
+ [data-theme] .chat-shell :is(.composer,.cc-composer)>textarea{min-height:29px;padding-top:2px;padding-bottom:4px}
+ [data-theme] .chat-shell :is(.run-status,.cc-run-status){padding-bottom:2px;margin-bottom:2px}
+ [data-theme] .cc-command-dialog>.cc-muted{display:none}
+ [data-theme] .sidebar-extra{max-height:55px}
+}
+@media(prefers-reduced-motion:reduce){[data-theme] .chat-shell>.app-sidebar{transition:none}}

@@ -1,0 +1,11 @@
+import React,{useRef,useState} from 'react';import type {ChatTask} from '../shared/claude-chat.js';
+type Api=<T=any>(path:string,body?:unknown,method?:string)=>Promise<T>;
+const labels:Record<string,string>={running:'运行中',completed:'已完成',failed:'失败',stopped:'已停止',cancelled:'已取消',interrupted:'已中断',ended:'已不再运行 · 结果待核对',paused:'已暂停'};
+export function ClaudeBackgroundTasks({tasks,session,api,onChanged}:{tasks:ChatTask[];session:string;api:Api;onChanged:()=>void}){
+ const [pending,setPending]=useState<string[]>([]),[error,setError]=useState(''),[confirm,setConfirm]=useState(false),[busy,setBusy]=useState(false),operation=useRef<string|null>(null);
+ async function stop(task:string){if(pending.includes(task))return;setPending(v=>[...v,task]);setError('');try{await api(`/claude-chat/${session}/tasks/stop`,{task_id:task});onChanged();}catch(e){setError((e as Error).message);setPending(v=>v.filter(id=>id!==task));}}
+ async function stopWorker(){if(busy)return;setBusy(true);setError('');operation.current??=crypto.randomUUID();try{await api(`/claude-chat/${session}/worker/stop`,{operation_id:operation.current,confirmed:true});setConfirm(false);onChanged();}catch(e){setError((e as Error).message);}finally{setBusy(false);}}
+ return <>{tasks.length?tasks.map(t=><div className="cc-task" key={t.id}><strong>{t.description}</strong><p>{labels[t.state]||t.state}{t.summary?' · '+t.summary:''}</p>{t.state==='running'&&(pending.includes(t.id)?<p className="cc-muted" role="status">已请求停止，等待原生确认；尚未标记为完成。</p>:<button className="cc-secondary" disabled={busy} onClick={()=>void stop(t.id)}>停止这项任务</button>)}</div>):<p>没有已记录的后台任务。</p>}
+ {tasks.some(t=>t.state==='running')&&<div className="cc-task">{confirm?<><p>将停止这个会话的原生执行器及其后台任务。已执行的文件操作不会撤销，不会重新执行原任务。其他会话不受影响。</p><div className="modal-actions"><button className="cc-secondary" disabled={busy} onClick={()=>setConfirm(false)}>取消</button><button className="danger-button" disabled={busy} onClick={()=>void stopWorker()}>{busy?'正在核对进程退出…':'确认停止此会话执行器'}</button></div></>:<button className="text-button" disabled={busy} onClick={()=>setConfirm(true)}>停止此会话执行器及后台任务…</button>}</div>}
+ {error&&<p className="inline-error" role="alert">{error}</p>}</>;
+}

@@ -1,0 +1,10 @@
+import React,{useEffect,useRef,useState} from 'react';import {Paperclip,Image,FileText,Camera} from 'lucide-react';
+export function AgyAttachmentPicker({disabled,onFiles}:{disabled:boolean;onFiles:(files:FileList|null)=>void}){
+ const [open,setOpen]=useState(false),root=useRef<HTMLDivElement>(null),files=useRef<HTMLInputElement>(null),photos=useRef<HTMLInputElement>(null),camera=useRef<HTMLInputElement>(null);
+ useEffect(()=>{if(!open)return;const close=(e:PointerEvent)=>{if(!root.current?.contains(e.target as Node))setOpen(false);};const key=(e:KeyboardEvent)=>{if(e.key==='Escape')setOpen(false);};document.addEventListener('pointerdown',close);document.addEventListener('keydown',key);return()=>{document.removeEventListener('pointerdown',close);document.removeEventListener('keydown',key);};},[open]);
+ const picked=(e:React.ChangeEvent<HTMLInputElement>)=>{onFiles(e.target.files);e.target.value='';setOpen(false);};
+ return <div ref={root} className="agy-attachment-picker"><button className="cc-icon" type="button" aria-label="添加 Antigravity 图片或文件" aria-expanded={open} aria-haspopup="menu" disabled={disabled} onClick={()=>setOpen(v=>!v)}><Paperclip size={19}/></button>
+  <input ref={files} type="file" multiple hidden aria-label="Antigravity 文件附件" onChange={picked}/><input ref={photos} type="file" multiple hidden accept="image/png,image/jpeg,image/webp,image/gif" aria-label="Antigravity 图片附件" onChange={picked}/><input ref={camera} type="file" hidden accept="image/*" capture="environment" aria-label="Antigravity 拍照" onChange={picked}/>
+  {open&&!disabled&&<div className="agy-attachment-menu" role="menu" aria-label="选择附件来源"><button type="button" role="menuitem" onClick={()=>{photos.current?.click();setOpen(false);}}><Image size={17}/>选择图片</button><button type="button" role="menuitem" onClick={()=>{files.current?.click();setOpen(false);}}><FileText size={17}/>选择文件</button><button className="agy-camera-action" type="button" role="menuitem" onClick={()=>{camera.current?.click();setOpen(false);}}><Camera size={17}/>拍照</button></div>}
+ </div>;
+}
