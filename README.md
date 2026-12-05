@@ -1,40 +1,54 @@
 # Code Anywhere
 
-Code Anywhere 将 Mac 上的 Pi、Claude Code 和 Antigravity CLI 接到同一个网页工作台。浏览器或手机可以按工作区打开会话、查看流式回答和工具执行进度，断线后回到原会话。项目早期名为 Pi Anywhere，部分命令、应用标识和数据目录沿用这个名称。
+Keep a coding session running on your Mac and pick it up from a phone. Code Anywhere gives Pi, Claude Code, and the Antigravity CLI a browser interface for the same local checkouts. Open a workspace, follow streamed output and tool calls, and return to the conversation after a connection drops.
 
-## 从源码运行
+[简体中文](README.zh-CN.md) · [Phone view](docs/media/workbench-mobile.png) · [Run the provider tests](#try-the-provider-tests)
 
-需要 Node.js 22.19 或更高版本和 npm。Pi 通过 npm 依赖安装。使用 Claude Code 或 Antigravity 时，还需要对应的本机客户端和你自己的授权。
+![Code Anywhere showing the workspace sidebar, a Pi session and the message composer](docs/media/workbench-desktop.png)
 
-在项目根目录执行以下命令。
+*The running web app, captured in Chromium with an isolated workspace and a scripted conversation. The desktop and phone views show the same session.*
+
+## Run it on a Mac
+
+Install Node.js 22.19 or later and npm. Pi is a project dependency. Claude Code and the Antigravity CLI each need their own local client and account to run model tasks.
 
 ```sh
+git clone https://github.com/maoka233/code-anywhere.git
+cd code-anywhere
 npm ci
 npm run build
 npm start
 ```
 
-保持服务运行，在另一个终端进入相同目录，生成一次性配对链接。
+Keep the host running. In a second terminal, run `npm run pair` in the same directory. Open the link it prints, or enter its one-time code at `http://127.0.0.1:4317`. A paired device can run tasks on the Mac, so give each device its own code.
+
+For a phone, point your HTTPS reverse proxy or tunnel at `http://127.0.0.1:4317`. Set `publicOrigin` in the host’s existing `config.json` to that HTTPS origin, restart the host, and generate a new pairing code. The host listens on loopback. By default the data directory on macOS is `~/Library/Application Support/Pi Anywhere`, a name retained from the original project. Set `PI_ANYWHERE_DATA` to use an independent data directory for both the host and the pairing command.
+
+## Use Grok through Pi
+
+Grok is available through Pi’s configurable API provider route. Code Anywhere looks up known `grok-*` IDs in Pi’s xAI catalog. For example, this revision includes a `grok-4.7` profile for the Responses protocol, text and image input, and model-specific reasoning controls. The catalog describes what the client can request. Use a model ID available to your own account. [Provider implementation](server/providers.ts) · [Pinned profile](server/model-profile-updates.ts)
+
+1. In the Pi view, open **设置 → 模型上游 → 新增上游** (Settings → Model providers → Add provider).
+2. Enter a provider name, your xAI API key and the base URL `https://api.x.ai/v1`. For a Responses-capable model, select the Responses protocol. [xAI Responses API](https://docs.x.ai/developers/rest-api-reference/inference/responses)
+3. Choose **读取模型列表** to fetch the model IDs available at that endpoint. Select one and choose **保存上游**. Pick the saved route in the session or make it the default for new conversations. [Provider settings UI](web/ProviderSettings.tsx)
+
+### Try the provider tests
+
+After `npm ci`, run this command from the repository root. It needs no API key.
 
 ```sh
-npm run pair
+node --import tsx --test tests/model-discovery.test.ts tests/providers.test.ts tests/request-compat.test.ts
 ```
 
-打开终端输出的链接，或访问 `http://127.0.0.1:4317` 并输入配对码。进入工作台后选择本地工作区，在相应引擎中配置自己的上游或账户。配对链接和配对码应由你自己保管。
+The tests use a loopback HTTP upstream and temporary configuration. They check that model discovery handles duplicate IDs, that a stored key stays with its configured destination, and that a session can switch models without losing its saved reasoning preference. The pinned Grok fixture checks the four effort choices offered for its model. These tests exercise the client and its request settings. A live inference request requires your own endpoint and credentials.
 
-## 从手机访问
+## How sessions behave
 
-宿主只监听本机回环地址。将自己的 HTTPS 反向代理或隧道指向 `http://127.0.0.1:4317`，并在应用数据目录的 `config.json` 中设置 `publicOrigin` 为该 HTTPS 入口，例如 `https://code.example.com`。保留文件中其他配置项，重启宿主使设置生效，然后在手机上打开该入口并使用新配对码连接。
+- **Reconnect after losing signal.** The browser resumes the event stream from a checkpoint. If the checkpoint is outside the available history, the host requests a fresh snapshot. The browser recovery suite checks that reconnecting does not resend a prompt. [Transport tests](tests/connection-transport.test.ts) · [Browser recovery scenario](scripts/connection-recovery-e2e.ts)
+- **Run two sessions in one checkout.** Independent conversations can make progress concurrently. Sessions sharing the same native history are coordinated, and file or history maintenance takes an exclusive turn. [Session concurrency tests](tests/session-concurrency.test.ts)
 
-macOS 默认数据目录为 `~/Library/Application Support/Pi Anywhere`，也可用 `PI_ANYWHERE_DATA` 指定独立目录。生成配对链接时使用与服务相同的数据目录。
+The host lives in [server/](server/), shared types and protocols in [shared/](shared/), and the web interface in [web/](web/). Run `npm test` for the regression suite. On macOS, `npm run install:mac` installs a user-level startup service after a build. The optional [Tauri desktop shell](src-tauri/) also requires Rust and the macOS developer tools.
 
-## 开发与验证
+## License
 
-```sh
-npm test
-npm run build
-```
-
-`server/` 管理本机宿主、会话和 CLI 连接，`shared/` 包含共享协议，`web/` 和 `public/` 提供网页和 PWA，`src-tauri/` 提供桌面外壳。macOS 用户可在构建后运行 `npm run install:mac` 安装用户级启动服务。桌面应用可用 `npm run desktop:build` 构建，需要 Rust 和 macOS 开发工具。
-
-网页内置 Inter 和 JetBrains Mono。对应字体的授权文件随字体保存在 `web/fonts/`。
+Project code is available under the [MIT License](LICENSE). Bundled fonts retain the licenses in [web/fonts/](web/fonts/).

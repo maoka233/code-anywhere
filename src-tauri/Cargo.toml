@@ -1,5 +1,6 @@
 [package]
 name = "pi-anywhere-desktop"
+license = "MIT"
 version = "0.1.0"
 description = "A lightweight window onto your native Pi agent"
 authors = ["Pi Anywhere"]
