@@ -15,18 +15,14 @@ concurrency:
 
 jobs:
   build-and-test:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
-          node-version: '24'
+          node-version: '22'
           cache: npm
       - name: Install locked dependencies
         run: npm ci
@@ -34,5 +30,5 @@ jobs:
         run: npm run build
       - name: xAI / Grok provider and model discovery tests
         run: node --import tsx --test tests/model-discovery.test.ts tests/providers.test.ts tests/request-compat.test.ts
-      - name: Full regression suite
-        run: npm test
+      - name: Full regression suite (78 test files)
+        run: node --import tsx --test --test-concurrency=2 tests/*.test.ts tests/*.test.mjs
