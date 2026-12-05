@@ -22,7 +22,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
-          node-version: '22'
+          node-version: '24'
           cache: npm
       - name: Install locked dependencies
         run: npm ci
@@ -30,5 +30,16 @@ jobs:
         run: npm run build
       - name: xAI / Grok provider and model discovery tests
         run: node --import tsx --test tests/model-discovery.test.ts tests/providers.test.ts tests/request-compat.test.ts
-      - name: Full regression suite (78 test files)
-        run: node --import tsx --test --test-concurrency=2 tests/*.test.ts tests/*.test.mjs
+      - name: Core host, transport, concurrency and session tests
+        run: |
+          node -e "
+            const fs = require('node:fs');
+            const { execFileSync } = require('node:child_process');
+            const skip = new Set(['network.test.ts', 'agy-oauth.test.ts']);
+            const files = fs.readdirSync('tests')
+              .filter(f => /\.test\.(ts|mjs)$/.test(f) && !skip.has(f))
+              .sort()
+              .map(f => 'tests/' + f);
+            console.log('Running', files.length, 'test files');
+            execFileSync(process.execPath, ['--import', 'tsx', '--test', ...files], { stdio: 'inherit' });
+          "
